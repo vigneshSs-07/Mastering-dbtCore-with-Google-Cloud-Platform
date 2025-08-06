@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: dbt_diabetes_dataset
+    description: "Source data for diabetes analysis"
+    database: myorg-cloudai-gcp1722
+    schema: staging
+    tables:
+      - name: diabetes_data
+        description: "Raw diabetes data from the source system"
+        identifier: diabetes_data
+        columns:
+          - name: patient_id
+            description: "Unique identifier for each patient"
+            tests:
+              - not_null
+              - unique
+          - name: age
+            description: "Age of the patient"
+            tests:
+              - not_null
